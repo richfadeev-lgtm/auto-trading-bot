@@ -1,0 +1,30 @@
+# Core ML / statistics
+hmmlearn>=0.3.0
+scikit-learn>=1.3.0
+scipy>=1.11.0
+numpy>=1.25.0
+pandas>=2.1.0
+
+# Broker / market data
+alpaca-trade-api>=3.0.0
+alpaca-py>=0.13.0
+websocket-client>=1.6.0
+
+# Technical analysis
+ta>=0.11.0
+
+# Configuration / environment
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+
+# Scheduling
+schedule>=1.2.0
+
+# Terminal dashboard
+rich>=13.7.0
+
+# Web dashboard
+streamlit>=1.32.0
+
+# HTTP (webhook alerts; also pulled in by alpaca-py but listed explicitly)
+requests>=2.31.0

@@ -1,0 +1,30 @@
+# Secrets — never commit
+.env
+*.env
+*.pem
+*.key
+
+# Bot runtime state
+regime-trader/logs/
+regime-trader/hmm_model.pkl
+regime-trader/state_snapshot.json
+regime-trader/trading_halted.lock
+regime-trader/trade_memory.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Node / frontend
+researcher/frontend/node_modules/
+researcher/frontend/dist/
+
+# macOS
+.DS_Store

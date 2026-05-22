@@ -1,0 +1,65 @@
+broker:
+  paper_trading: true
+  symbols:
+    # Core US large-cap
+    - SPY
+    - QQQ
+    - AAPL
+    - MSFT
+    - AMZN
+    - GOOGL
+    - NVDA
+    - META
+    - TSLA
+    - AMD
+    # Diversifiers (uncorrelated / different risk premiums)
+    - GLD     # gold — flights to safety, low correlation to equities
+    - TLT     # long bonds — rallies in risk-off, crash hedge
+    - EFA     # developed international — geographic diversification
+    - IWM     # small-caps — different factor exposure than mega-cap
+    # Bear-market hedges (go LONG these in CRASH/BEAR regimes)
+    - SH      # inverse S&P 500 — profits when SPY falls
+    - PSQ     # inverse Nasdaq-100 — profits when QQQ falls
+  timeframe: 1day                  # Bar resolution for live trading and backtesting
+
+hmm:
+  n_candidates: [3, 4, 5, 6, 7]   # State-count candidates; best selected by BIC
+  n_init: 10                       # Random restarts per candidate to avoid local optima
+  covariance_type: full            # full | diag | tied | spherical
+  min_train_bars: 252              # Minimum bars required before fitting (≈1 trading year)
+  stability_bars: 3                # Consecutive bars a regime must persist to be confirmed
+  flicker_threshold: 4             # Max regime switches per rolling window before smoothing
+  min_confidence: 0.65             # Minimum posterior probability to act on a regime signal
+
+strategy:
+  low_vol_allocation: 0.95         # Fraction of capital deployed in low-volatility regime
+  mid_vol_allocation_trend: 0.95   # Mid-vol with trend confirmation
+  mid_vol_allocation_no_trend: 0.60 # Mid-vol without trend confirmation
+  high_vol_allocation: 0.60        # High-volatility regime; capital preserved
+  low_leverage: 1.0                # No leverage until account > $2k + 6-month track record
+  rebalance_threshold: 0.10        # Drift from target before triggering rebalance (10 %)
+  uncertainty_size_mult: 0.50      # Position size multiplier when regime confidence is low
+
+risk:
+  max_risk_per_trade: 0.01         # Max portfolio fraction risked on a single trade (1 %)
+  max_exposure: 0.95               # Max gross long exposure as fraction of NAV (raised for 5-position deployment)
+  max_leverage: 1.0                # Hard leverage ceiling — no margin on sub-$2k account
+  max_single_position: 0.20        # Max weight of any single symbol (raised to 20 %)
+  max_concurrent: 5                # Max open positions at one time (raised from 3)
+  max_daily_trades: 20             # Circuit breaker: halt new orders after this many fills
+  daily_dd_reduce: 0.02            # Reduce size by 50 % once daily drawdown hits 2 %
+  daily_dd_halt: 0.03              # Halt all new orders once daily drawdown hits 3 %
+  weekly_dd_reduce: 0.05           # Reduce size by 50 % once weekly drawdown hits 5 %
+  weekly_dd_halt: 0.07             # Halt all new orders once weekly drawdown hits 7 %
+  max_dd_from_peak: 0.10           # Halt trading once drawdown from equity peak hits 10 %
+
+backtest:
+  slippage_pct: 0.0005             # Round-trip slippage estimate (0.05 % per side)
+  initial_capital: 100000          # Starting portfolio value in USD
+  train_window: 252                # In-sample training window in bars (≈1 year)
+  step_size: 126                   # Walk-forward step size in bars (≈6 months)
+  risk_free_rate: 0.045            # Annualised risk-free rate used in Sharpe calculation
+
+monitoring:
+  dashboard_refresh_seconds: 5     # Terminal dashboard redraw interval
+  alert_rate_limit_minutes: 15     # Minimum minutes between duplicate alert notifications
